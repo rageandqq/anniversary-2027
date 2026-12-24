@@ -26,7 +26,7 @@ npm run lint    # ESLint
 
 ## Architecture
 
-- `src/AnniversaryWeekend.jsx` owns the header, hero, Saturday panel, Sunday panel, Plan & Book gate/panel, checklist, footer, and print behavior.
+- `src/AnniversaryWeekend.jsx` owns the header, hero, Saturday panel, Sunday panel, Plan & Book gate/panel, checklist, cost estimate, footer, and print behavior.
 - Timeline stops use the shared `StopCard`, `Facts`, `Note`, and `Links` helpers.
 - Tabs are hash-based (`#saturday`, `#sunday`, `#plan`) and reflected in `localStorage`.
 - `src/App.jsx` wraps `AnniversaryWeekend` in `<ReactLenis root>`; `src/main.jsx` imports `lenis/dist/lenis.css` and mounts the app.
@@ -50,7 +50,7 @@ npm run lint    # ESLint
 ## Copy Rules
 
 - Keep **Saturday/Sunday itinerary copy declarative and confident**. Booking, confirmation, target, and optional language belongs only on the Plan & Book panel.
-- Never put prices, fares, fees, budgets, or "free" wording in the UI; costs live only in local planning notes.
+- Cost estimates, prices, fares, fees, and budgets belong **only inside the unlocked Plan & Book panel** (`PlanPanel`'s cost card). Never put costs in the hero, Saturday/Sunday panels, gate screen, footer, or public metadata. Keep breakdown amounts as estimates and link to external source pages (hotel, fares, menus, rideshare estimates).
 - Keep activities in Tarrytown, Sleepy Hollow, or on the estate.
 - Anniversary brand mark is the clinking-coupes toast (`#i-toast`); do not add ring iconography.
 - Sailhouse allows bags at the table; there is no hotel bag storage.

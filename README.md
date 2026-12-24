@@ -6,7 +6,7 @@ A romantic, mobile-first anniversary weekend guide for Tarrytown-on-Hudson — b
 
 - **Saturday & Sunday timelines** — expandable stop cards with facts, links, and notes.
 - **Cozy plan** — swap the outdoor harbor walks and estate stroll for warm indoor backups.
-- **Plan & Book** — booking checklist with progress, train options, and contacts, hidden behind a passphrase gate.
+- **Plan & Book** — booking checklist with progress, train options, contacts, and an itemized cost estimate with total ranges and source links, all hidden behind a passphrase gate.
 - **Save as PDF** — desktop-only button (hidden in the mobile header and footer); print styles expand every card, hide navigation, and lay out each panel cleanly.
 - **Smooth scrolling** — [Lenis](https://github.com/darkroomengineering/lenis) eases wheel, keyboard, tab, and anchor scrolling while keeping native touch momentum and honoring reduced-motion preferences.
 - **Local-only state** — preferred view, cozy mode, checklist progress, and unlock state live in `localStorage`; there is no backend.
@@ -68,7 +68,7 @@ Tabs are hash-based (`#saturday`, `#sunday`, `#plan`), so no extra SPA fallback 
 
 ## Plan & Book Passphrase Gate
 
-The **Plan & Book** tab renders a passphrase form until unlocked. Its contents are not mounted while locked, so a locked section cannot leak through printing. Unlocking stores a flag in `localStorage`; the **Lock Plan & Book** button clears it.
+The **Plan & Book** tab renders a passphrase form until unlocked. Its contents — including the cost estimate — are not mounted while locked, so a locked section cannot leak through printing. Unlocking stores a flag in `localStorage`; the **Lock Plan & Book** button clears it.
 
 The passphrase is stored ROT13-encoded as `PLAN_PASS_ROT13` in `src/AnniversaryWeekend.jsx` and compared with `rot13(input)`. This is a casual privacy screen for static hosting, not real security — anyone who reads the client bundle can recover it.
 
@@ -85,4 +85,4 @@ State is per-device and never leaves the browser.
 
 ## Private Planning Notes
 
-`PLAN.md` and `RESEARCH.md` hold local planning details (including costs and research notes) and are listed in `.gitignore` so they stay out of the deployed repository.
+`PLAN.md` and `RESEARCH.md` hold local planning notes and research details and are listed in `.gitignore` so they stay out of the deployed repository. The site's only cost details live inside the passphrase-gated Plan & Book panel.

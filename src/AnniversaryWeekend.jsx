@@ -25,19 +25,27 @@ const PLAN_PASS_ROT13 = 'yrb1234';
 
 const URLS = {
   mta: 'https://www.mta.info/schedules/metro-north/hudson',
+  mtaFares: 'https://www.mta.info/fares-tolls',
+  trainTime: 'https://www.mta.info/traintime',
   beekmanMap: 'https://www.google.com/maps/search/?api=1&query=Beekman+Ale+House+92+Beekman+Ave+Sleepy+Hollow+NY+10591',
-  beekmanSite: 'https://beekmanalehouse.com/',
+  beekmanSite: 'https://www.beekmanalehouse.com/',
+  beekmanMenu: 'https://www.beekmanalehouse.com/copy-of-food',
   riverwalkMap: 'https://www.google.com/maps/search/?api=1&query=Tarrytown+RiverWalk+Pierson+Park+Tarrytown+NY',
   scenicHudson: 'https://www.scenichudson.org/explore-the-valley/scenic-hudson-parks/scenic-hudson-riverwalk-park-at-tarrytown/',
   kingsland: 'https://parks.westchestercountyny.gov/kingsland-point-park',
   estateMap: 'https://www.google.com/maps/search/?api=1&query=Tarrytown+House+Estate+49+East+Sunnyside+Lane+Tarrytown+NY+10591',
   estateSite: 'https://www.tarrytownhouseestate.com/',
+  estateOffers: 'https://www.tarrytownhouseestate.com/offers/',
   goosefeatherMap: 'https://www.google.com/maps/search/?api=1&query=Goosefeather+49+East+Sunnyside+Lane+Tarrytown+NY+10591',
   goosefeatherSite: 'https://www.goosefeatherny.com/',
+  goosefeatherMenu: 'https://www.goosefeatherny.com/menu',
   sailhouseMap: 'https://www.google.com/maps/search/?api=1&query=The+Sailhouse+238+Green+St+Tarrytown+NY+10591',
   sailhouseSite: 'https://www.thesailhousetarrytown.com/',
+  sailhouseMenus: 'https://www.thesailhousetarrytown.com/menus',
   sevenRooms: 'https://www.sevenrooms.com/explore/thesailhousetarrytown/reservations/create/search/',
   piersonMap: 'https://www.google.com/maps/search/?api=1&query=Pierson+Park+Tarrytown+NY',
+  uberEstimate: 'https://www.uber.com/global/en/price-estimate/',
+  lyftEstimate: 'https://www.lyft.com/ride-with-lyft',
 };
 
 const CHECK_ITEMS = [
@@ -114,6 +122,103 @@ const TRAIN_GROUPS = [
       { depart: '4:18', arrive: '5:19', tag: 'Later' },
       { depart: '4:46', arrive: '5:44', tag: 'Later' },
     ],
+  },
+];
+
+const COST_TOTALS = [
+  {
+    label: 'Core weekend · hotel $330 all-in',
+    amount: '≈ $815–975',
+    sub: 'Midpoint ≈ $895 · hotel, train, three meals, two core Ubers & extras',
+  },
+  {
+    label: 'Core weekend · hotel $330 pre-tax',
+    amount: '≈ $875–1,050',
+    sub: 'Midpoint ≈ $960 · hotel ≈ $390–405 with tax & resort fee',
+  },
+];
+
+const COST_ADDONS = [
+  { amount: '+$16–21', label: 'Short-hop Ubers, if needed' },
+  { amount: '+$45–50', label: 'Pre-dinner cocktails for two' },
+];
+
+const COST_ITEMS = [
+  {
+    name: 'Hotel · Tarrytown House Estate',
+    detail: 'King Mansion room · 1 night',
+    amount: '$330',
+    amountNote: 'all-in, or ≈ $390–405 pre-tax',
+    basis: 'Quoted ~$330 for the King Mansion room. If that is pre-tax, add 8.375% NY sales tax (~$28), 3% Westchester County room occupancy tax (~$10; a 3% Village of Tarrytown hotel tax may also apply), and the mandatory $25 resort fee + tax (~$27). Breakfast for two is included with HOLIDAY26 or Rise & Shine.',
+    links: [
+      { label: 'Hotel website', href: URLS.estateSite, icon: 'arrow' },
+      { label: 'Offers & packages', href: URLS.estateOffers, icon: 'arrow' },
+    ],
+  },
+  {
+    name: 'Metro-North · 2 round trips',
+    detail: 'Grand Central ↔ Tarrytown · weekend off-peak',
+    amount: '$47',
+    amountNote: '$23.50 per person',
+    basis: 'All weekend trains are off-peak, so every train in the plan qualifies. Buy tickets in TrainTime or at the station.',
+    links: [
+      { label: 'MTA fares', href: URLS.mtaFares, icon: 'arrow' },
+      { label: 'TrainTime', href: URLS.trainTime, icon: 'arrow' },
+    ],
+  },
+  {
+    name: 'Saturday lunch · Beekman Ale House',
+    detail: 'Walk-in · pizza, starter, tiramisu, drinks',
+    amount: '$75–95',
+    basis: 'One tavern pizza ($14–25), a starter or salad ($7–16), tiramisu ($9), and two beers or cocktails (~$20–28), plus 8.375% sales tax and 20% tip.',
+    links: [{ label: 'Beekman menu', href: URLS.beekmanMenu, icon: 'arrow' }],
+  },
+  {
+    name: 'Saturday dinner · Goosefeather',
+    detail: 'Booked · 8:30 PM · King Mansion',
+    amount: '$250–330',
+    basis: 'Starters $18.50–26.50 · large plates $26.50–52.50 · noodles & rice $30.50–46.50 · dessert $19.50–20.50 · cocktails $19–22. A typical spread for two runs ~$230 pre-tax — about $290–300 with tax and 20% tip. Paying cash, debit, or room charge takes 3% off; $0.50 per food item supports the kitchen.',
+    links: [{ label: 'Goosefeather menu', href: URLS.goosefeatherMenu, icon: 'arrow' }],
+  },
+  {
+    name: 'Sunday brunch · The Sailhouse',
+    detail: 'Indoor dining · two entrées + coffee or cocktails',
+    amount: '$65–90',
+    basis: 'Entrées $14–22; two entrées ($36–44) with coffees or two cocktails (~$10–30), plus 8.375% sales tax and 20% tip.',
+    links: [
+      { label: 'Sailhouse menus', href: URLS.sailhouseMenus, icon: 'arrow' },
+      { label: 'Reserve indoor dining', href: URLS.sevenRooms, icon: 'calendar' },
+    ],
+  },
+  {
+    name: 'Uber / Lyft · planned rides',
+    detail: 'Sat station → estate · Sun estate → Sailhouse',
+    amount: '$26–36',
+    basis: 'Two core rides: Tarrytown station → the estate (~2.6 mi, 8–10 min) $12–16; estate → The Sailhouse (~3.3 mi, 10–12 min) $14–18. Allow +10–20% for demand.',
+    links: [
+      { label: 'Uber price estimate', href: URLS.uberEstimate, icon: 'arrow' },
+      { label: 'Lyft rides', href: URLS.lyftEstimate, icon: 'arrow' },
+    ],
+  },
+  {
+    name: 'Extras / slush',
+    detail: 'Lobby coffees, anniversary card, snacks',
+    amount: '$20–45',
+    basis: 'Caffè Vergnano coffees, a card, and small extras. Pre-dinner drinks are listed with the optional add-ons below.',
+  },
+  {
+    name: 'Short-hop Ubers',
+    detail: 'Station → Beekman with rolling bags, or Sailhouse → station',
+    optional: true,
+    amount: '+$16–21',
+    basis: 'Station → Beekman (~0.6 mi) $8–11; Sailhouse → station (~0.7 mi) $8–10. Only if you are not walking either leg.',
+  },
+  {
+    name: 'Pre-dinner cocktails',
+    detail: 'Two rounds for two at Goosefeather, 7:45 PM',
+    optional: true,
+    amount: '+$45–50',
+    basis: 'Optional toast before dinner, including tax and tip.',
   },
 ];
 
@@ -380,6 +485,10 @@ function IconSprite() {
         <rect x="4" y="10" width="16" height="11" rx="2.5" />
         <path d="M8 10V7a4 4 0 0 1 8 0v3" />
         <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24">
+        <path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21V3Z" />
+        <path d="M9 8h6M9 12h6M9 16h3" />
       </symbol>
     </svg>
   );
@@ -1014,11 +1123,11 @@ function PlanGate({ onUnlock }) {
       <header className="panel-head">
         <p className="eyebrow">Private · Passphrase required</p>
         <h2>Plan, book &amp; <em>breathe easy</em></h2>
-        <p className="panel-lede">Bookings, trains, and the checklist are kept behind a passphrase. Unlock once and this device remembers you.</p>
+        <p className="panel-lede">Bookings, trains, contacts, and the cost estimate are kept behind a passphrase. Unlock once and this device remembers you.</p>
       </header>
       <form className="lg-card gate-card" onSubmit={handleSubmit} aria-labelledby="gateTitle">
         <h3 id="gateTitle"><Icon name="lock" />Unlock Plan &amp; Book</h3>
-        <p className="gate-sub">Enter the passphrase to see the booking checklist, train options, and contacts.</p>
+        <p className="gate-sub">Enter the passphrase to see the booking checklist, train options, contacts, and cost estimate.</p>
         <div className="gate-form">
           <label className="gate-label" htmlFor="planPassphrase">Passphrase</label>
           <div className="gate-row">
@@ -1081,10 +1190,11 @@ function PlanPanel({ onLock }) {
       <header className="panel-head">
         <p className="eyebrow">Before we go · The details</p>
         <h2>Plan, book &amp; <em>breathe easy</em></h2>
-        <p className="panel-lede">Everything still to book or confirm, the trains that work, and who to call. Tick things off as you go — the checklist remembers your progress on this device.</p>
+        <p className="panel-lede">Everything still to book or confirm, the trains that work, who to call, and a rough cost estimate for the weekend. Tick things off as you go — the checklist remembers your progress on this device.</p>
         <div className="meta-chips">
           <span className="chip"><Icon name="cloche" />Goosefeather booked</span>
           <span className="chip"><Icon name="calendar" />Sailhouse indoor brunch to book</span>
+          <span className="chip"><Icon name="receipt" />Cost estimate · for two</span>
           <span className="chip accent"><Icon name="suitcase" />Bags stay with you</span>
         </div>
         <div className="plan-lock-row no-print">
@@ -1177,6 +1287,51 @@ function PlanPanel({ onLock }) {
           </section>
         </div>
       </div>
+
+      <section className="lg-card cost-card" aria-labelledby="costTitle">
+        <h3 id="costTitle"><Icon name="receipt" />Cost estimate</h3>
+        <p className="lg-sub">Rough estimate for two, one night (Sat Jan 2 – Sun Jan 3, 2027). Meals include 8.375% NY sales tax and 20% tip where noted. Estimates, not quotes — re-verify prices 48–72 hours before booking.</p>
+        <div className="cost-layout">
+          <div className="cost-summary">
+            {COST_TOTALS.map((total) => (
+              <div className="cost-total" key={total.label}>
+                <span className="cost-kicker">{total.label}</span>
+                <strong>{total.amount}</strong>
+                <span className="cost-sub">{total.sub}</span>
+              </div>
+            ))}
+            <div className="cost-total is-optional">
+              <span className="cost-kicker">Optional add-ons</span>
+              {COST_ADDONS.map((addon) => (
+                <div className="cost-addon" key={addon.label}>
+                  <span>{addon.label}</span>
+                  <strong>{addon.amount}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+          <ul className="cost-list">
+            {COST_ITEMS.map((item) => (
+              <li className={`cost-item${item.optional ? ' is-optional' : ''}`} key={item.name}>
+                <div className="cost-item-head">
+                  <div className="cost-item-title">
+                    <strong>{item.name}</strong>
+                    {item.optional ? <span className="cost-tag">Optional</span> : null}
+                    <span>{item.detail}</span>
+                  </div>
+                  <div className="cost-amount">
+                    <strong>{item.amount}</strong>
+                    {item.amountNote ? <span>{item.amountNote}</span> : null}
+                  </div>
+                </div>
+                <p className="cost-basis">{item.basis}</p>
+                {item.links ? <Links links={item.links} /> : null}
+              </li>
+            ))}
+          </ul>
+          <p className="cost-fine">Core planning range ≈ $815–1,050 (midpoint ≈ $930). Rideshare fares are typical UberX/Lyft estimates for Westchester — surge can add 10–20%. Not included: shopping, extra drinks, room service (18% service + $10 in-room fee), or hotel incidentals.</p>
+        </div>
+      </section>
     </>
   );
 }
