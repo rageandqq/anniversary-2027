@@ -1372,7 +1372,7 @@ function AnniversaryWeekend() {
             </button>
             <button className="btn-pdf" id="printBtn" type="button" aria-label="Save itinerary as PDF" onClick={handlePrint}>
               <Icon name="printer" className="ic" />
-              <span className="pdf-long">Save PDF</span><span className="pdf-short">PDF</span>
+              <span>Save PDF</span>
             </button>
           </div>
         </div>

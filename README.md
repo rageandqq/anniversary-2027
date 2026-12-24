@@ -7,7 +7,7 @@ A romantic, mobile-first anniversary weekend guide for Tarrytown-on-Hudson — b
 - **Saturday & Sunday timelines** — expandable stop cards with facts, links, and notes.
 - **Cozy plan** — swap the outdoor harbor walks and estate stroll for warm indoor backups.
 - **Plan & Book** — booking checklist with progress, train options, and contacts, hidden behind a passphrase gate.
-- **Save as PDF** — print styles expand every card, hide navigation, and lay out each panel cleanly.
+- **Save as PDF** — desktop-only button (hidden in the mobile header and footer); print styles expand every card, hide navigation, and lay out each panel cleanly.
 - **Smooth scrolling** — [Lenis](https://github.com/darkroomengineering/lenis) eases wheel, keyboard, tab, and anchor scrolling while keeping native touch momentum and honoring reduced-motion preferences.
 - **Local-only state** — preferred view, cozy mode, checklist progress, and unlock state live in `localStorage`; there is no backend.
 
