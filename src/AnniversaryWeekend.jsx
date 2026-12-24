@@ -17,7 +17,7 @@ const STORAGE_KEYS = {
 
 // The Plan & Book passphrase is stored ROT13-encoded. ROT13 is a casual
 // privacy screen for a static site, not real security.
-const PLAN_PASS_ROT13 = 'yeb1234';
+const PLAN_PASS_ROT13 = 'yrb1234';
 
 const URLS = {
   mta: 'https://www.mta.info/schedules/metro-north/hudson',
