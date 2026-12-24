@@ -8,12 +8,14 @@ A romantic, mobile-first anniversary weekend guide for Tarrytown-on-Hudson — b
 - **Cozy plan** — swap the outdoor harbor walks and estate stroll for warm indoor backups.
 - **Plan & Book** — booking checklist with progress, train options, and contacts, hidden behind a passphrase gate.
 - **Save as PDF** — print styles expand every card, hide navigation, and lay out each panel cleanly.
+- **Smooth scrolling** — [Lenis](https://github.com/darkroomengineering/lenis) eases wheel, keyboard, tab, and anchor scrolling while keeping native touch momentum and honoring reduced-motion preferences.
 - **Local-only state** — preferred view, cozy mode, checklist progress, and unlock state live in `localStorage`; there is no backend.
 
 ## Tech Stack
 
 - **React 19.2**
 - **Vite 7.3**
+- **Lenis 1.3**
 - **ESLint 9** with React Hooks and React Refresh plugins
 
 ## Development
@@ -30,15 +32,24 @@ npm run lint
 
 The dev server serves the app under the configured base path, e.g. `http://localhost:5173/anniversary-2027/`.
 
+## Scrolling
+
+Smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis) through its React adapter (`lenis/react`).
+
+- `src/App.jsx` wraps the app in `<ReactLenis root>` with shared options (wheel and keyboard smoothing, a gentle `lerp`, native touch, and reduced-motion support).
+- `src/AnniversaryWeekend.jsx` reads the instance with `useLenis()` so tab switches and in-page links ease via `lenis.scrollTo(...)`, falling back to native `window.scrollTo`.
+- `lenis/dist/lenis.css` is imported in `src/main.jsx`; the base stylesheet intentionally leaves CSS `scroll-behavior` alone so it cannot fight Lenis.
+- Lenis is bundled by Vite like any other dependency — no CDN, iframe, or server runtime — so the static `dist/` build deploys to GitHub Pages unchanged.
+
 ## Project Structure
 
 ```text
 .github/workflows/deploy.yml   GitHub Pages build + deploy workflow
 index.html                     Vite HTML entry
 src/
-  main.jsx                     React entry
-  App.jsx                      App wrapper
-  AnniversaryWeekend.jsx       All sections, data, state, and print/gate logic
+  main.jsx                     React entry (imports Lenis CSS)
+  App.jsx                      Wraps the app in ReactLenis
+  AnniversaryWeekend.jsx       All sections, data, state, scroll, and print/gate logic
   App.css                      Component and print styles
   index.css                    Base global styles
 vite.config.js                 Vite config with GitHub Pages base path

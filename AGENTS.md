@@ -29,7 +29,14 @@ npm run lint    # ESLint
 - `src/AnniversaryWeekend.jsx` owns the header, hero, Saturday panel, Sunday panel, Plan & Book gate/panel, checklist, footer, and print behavior.
 - Timeline stops use the shared `StopCard`, `Facts`, `Note`, and `Links` helpers.
 - Tabs are hash-based (`#saturday`, `#sunday`, `#plan`) and reflected in `localStorage`.
-- `src/App.jsx` simply renders `AnniversaryWeekend`; `src/main.jsx` mounts the app.
+- `src/App.jsx` wraps `AnniversaryWeekend` in `<ReactLenis root>`; `src/main.jsx` imports `lenis/dist/lenis.css` and mounts the app.
+
+## Scrolling (Lenis)
+
+- Smooth scrolling uses the bundled `lenis` package (`lenis/react`); never load it from a CDN — the static `dist/` build must stay self-contained for GitHub Pages.
+- `ReactLenis root` lives in `src/App.jsx` with shared options; components access the instance with `useLenis()`.
+- Programmatic scrolls (tab switches, in-page anchors) go through `lenis.scrollTo(...)` with the existing `window.scrollTo` fallback. Keep the skip link native for focus handling.
+- Do not re-add CSS `scroll-behavior: smooth`; Lenis works on native scroll. Keep `respectReducedMotion` enabled and leave `syncTouch` off so touch uses native momentum.
 
 ## State & Privacy Gate
 

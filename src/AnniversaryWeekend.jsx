@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLenis } from 'lenis/react';
 
 const NB = '\u00a0';
+
+const ANCHOR_SCROLL_DURATION = 1.05;
+const TAB_SCROLL_DURATION = 0.9;
 
 const TABS = [
   { name: 'saturday', label: 'Saturday' },
@@ -1180,6 +1184,7 @@ function PlanPanel({ onLock }) {
 /* ---------- App shell ---------- */
 
 function AnniversaryWeekend() {
+  const lenis = useLenis();
   const [activeTab, setActiveTab] = useState(readInitialTab);
   const [cozy, setCozy] = useState(readCozy);
   const [unlocked, setUnlocked] = useState(readUnlocked);
@@ -1200,6 +1205,44 @@ function AnniversaryWeekend() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    function onDocumentClick(event) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      ) {
+        return;
+      }
+      const link = event.target.closest('a[href^="#"]');
+      // The skip link keeps native focus handling; all other in-page links ease over.
+      if (!link || link.classList.contains('skip-link')) return;
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      const offset = window.innerWidth <= 1040 ? 126 : 86;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - offset);
+      if (lenis) {
+        lenis.scrollTo(top, { duration: ANCHOR_SCROLL_DURATION });
+      } else {
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+      try {
+        window.history.pushState(null, '', hash);
+      } catch {
+        /* Ignore history restrictions in embedded or sandboxed contexts. */
+      }
+    }
+    document.addEventListener('click', onDocumentClick);
+    return () => document.removeEventListener('click', onDocumentClick);
+  }, [lenis]);
 
   const openForPrint = useCallback(() => {
     if (printSnapshotRef.current) return;
@@ -1247,7 +1290,12 @@ function AnniversaryWeekend() {
       const mainTop = main.getBoundingClientRect().top + window.pageYOffset;
       const offset = window.innerWidth <= 1040 ? 126 : 86;
       if (window.pageYOffset > mainTop + 8) {
-        window.scrollTo({ top: mainTop - offset, behavior: 'smooth' });
+        const top = mainTop - offset;
+        if (lenis) {
+          lenis.scrollTo(top, { duration: TAB_SCROLL_DURATION });
+        } else {
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
       }
     }
   }
