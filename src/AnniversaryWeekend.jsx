@@ -30,9 +30,10 @@ const URLS = {
   beekmanMap: 'https://www.google.com/maps/search/?api=1&query=Beekman+Ale+House+92+Beekman+Ave+Sleepy+Hollow+NY+10591',
   beekmanSite: 'https://www.beekmanalehouse.com/',
   beekmanMenu: 'https://www.beekmanalehouse.com/copy-of-food',
-  riverwalkMap: 'https://www.google.com/maps/search/?api=1&query=Tarrytown+RiverWalk+Pierson+Park+Tarrytown+NY',
+  riverwalkMap: 'https://www.google.com/maps/search/?api=1&query=Sleepy+Hollow+Lighthouse+Kingsland+Point+Park+Sleepy+Hollow+NY',
   scenicHudson: 'https://www.scenichudson.org/explore-the-valley/scenic-hudson-parks/scenic-hudson-riverwalk-park-at-tarrytown/',
   kingsland: 'https://parks.westchestercountyny.gov/kingsland-point-park',
+  lighthouse: 'https://visitsleepyhollow.com/places/sleepy-hollow-lighthouse/',
   estateMap: 'https://www.google.com/maps/search/?api=1&query=Tarrytown+House+Estate+49+East+Sunnyside+Lane+Tarrytown+NY+10591',
   estateSite: 'https://www.tarrytownhouseestate.com/',
   estateOffers: 'https://www.tarrytownhouseestate.com/offers/',
@@ -193,9 +194,9 @@ const COST_ITEMS = [
   },
   {
     name: 'Uber / Lyft · planned rides',
-    detail: 'Sat station → estate · Sun estate → Sailhouse',
+    detail: 'Sat Beekman Ave → estate · Sun estate → Sailhouse',
     amount: '$26–36',
-    basis: 'Two core rides: Tarrytown station → the estate (~2.6 mi, 8–10 min) $12–16; estate → The Sailhouse (~3.3 mi, 10–12 min) $14–18. Allow +10–20% for demand.',
+    basis: 'Two core rides: Beekman Ave → the estate (~3.2 mi, ~10 min) $12–16; estate → The Sailhouse (~3.3 mi, 10–12 min) $14–18. Allow +10–20% for demand.',
     links: [
       { label: 'Uber price estimate', href: URLS.uberEstimate, icon: 'arrow' },
       { label: 'Lyft rides', href: URLS.lyftEstimate, icon: 'arrow' },
@@ -230,7 +231,7 @@ const TIPS = [
   },
   {
     strong: `Check-in opens at 4:00${NB}PM.`,
-    text: `With the 11:25${NB}AM train you'll reach the estate around 3:00${NB}PM — settle in with lobby coffee or a grounds stroll. Front desk is staffed 8${NB}AM–11${NB}PM.`,
+    text: `With the 11:25${NB}AM train you'll reach the estate around 3:15${NB}PM — settle in with lobby coffee or a grounds stroll. Front desk is staffed 8${NB}AM–11${NB}PM.`,
   },
   {
     strong: 'King Mansion rooms are a treat.',
@@ -241,8 +242,8 @@ const TIPS = [
     text: 'No hotel bag drop — pack light (backpack or weekender). The Sailhouse allows bags at the table, so bring them to brunch and walk or ride straight to the station.',
   },
   {
-    strong: 'Waterfront on both days.',
-    text: "Saturday's RiverWalk runs from the Sleepy Hollow Lighthouse into Tarrytown Harbor; Sunday's post-brunch harbor path ends right at Tarrytown station.",
+    strong: 'Two different waterfronts.',
+    text: "Saturday is Sleepy Hollow's north RiverWalk — Beekman Ave to the 1883 lighthouse and Kingsland Point Park, an unhurried out-and-back with room to linger. Sunday is Tarrytown Harbor itself — the marina, Pierson Park and the Scenic Hudson esplanade, ending right at Tarrytown station.",
   },
   {
     strong: 'Saturday night is yours.',
@@ -687,7 +688,7 @@ function SaturdayPanel({ hidden, onCozyOff }) {
       <header className="panel-head">
         <p className="eyebrow">Day One · Saturday, January 2</p>
         <h2>Arrival, sunset&nbsp;&amp; <em>Goosefeather</em></h2>
-        <p className="panel-lede">A gentle pace from Grand Central to the Hudson: a cozy pizza lunch in Sleepy Hollow, a RiverWalk wander from the lighthouse into Tarrytown Harbor, check-in at the estate, sunset, a dedicated sauna &amp; pool block, an anniversary dinner in the King Mansion, and board games back at the hotel.</p>
+        <p className="panel-lede">A gentle pace from Grand Central to the Hudson: a cozy pizza lunch in Sleepy Hollow, a flexible wander along Sleepy Hollow's RiverWalk to the 1883 lighthouse and Kingsland Point Park, check-in at the estate, sunset, a dedicated sauna &amp; pool block, an anniversary dinner in the King Mansion, and board games back at the hotel.</p>
         <div className="meta-chips">
           <span className="chip"><Icon name="train" />11:25&nbsp;AM train · arrives 12:18&nbsp;PM</span>
           <span className="chip"><Icon name="key" />Check-in 4:00&nbsp;PM</span>
@@ -746,20 +747,21 @@ function SaturdayPanel({ hidden, onCozyOff }) {
           icon="waves"
           weather="outdoor"
           badge={<Badge tone="outdoor">Outdoor</Badge>}
-          title="RiverWalk: lighthouse to Tarrytown Harbor"
-          sub="Beekman Ave → Edge-on-Hudson RiverWalk → 1883 lighthouse → Tarrytown Harbor"
+          title="Sleepy Hollow RiverWalk to the Lighthouse"
+          sub="Beekman Ave → Edge-on-Hudson → 1883 lighthouse → Kingsland Point Park · out-and-back"
         >
-          <p>Walk west on Beekman Avenue to the river and join the <strong>Edge-on-Hudson RiverWalk</strong> — a waterfront park with a promenade, lawns and an amphitheater-style overlook facing the Cuomo Bridge and the Manhattan skyline. Turn south along the flat paved path past the <strong>1883 Sleepy Hollow Lighthouse</strong>, a cast-iron “sparkplug” light restored in 2024 (tours run seasonally, so January is exterior-only), then continue along the Riverwalk into Tarrytown past the marina to <strong>Pierson Park</strong> — boardwalk, viewing platform, lawns and picnic pavilion — and the <strong>Scenic Hudson RiverWalk Park</strong>, a 5.2-acre esplanade with native-plant gardens and a terraced overlook. About 1.9 miles in all, ending at Tarrytown station, where the Uber up to the estate takes about 10 minutes.</p>
+          <p>Walk west on Beekman Avenue to the river and join the <strong>Edge-on-Hudson RiverWalk</strong> — a waterfront promenade and lawns with an amphitheater-style overlook facing the Cuomo Bridge and the Manhattan skyline. Head north along the flat paved path to the <strong>1883 Sleepy Hollow Lighthouse</strong>, a cast-iron “sparkplug” light restored in 2024 (tours run seasonally, so January is exterior-only), then on to <strong>Kingsland Point Park</strong> at the mouth of the Pocantico River — lawns, picnic areas and restrooms — before strolling back south to Beekman Avenue. About 2.5 miles out and back in all.</p>
+          <p>The afternoon has room to breathe. Linger at the overlook and on the Kingsland Point lawns, browse along Beekman Avenue on the way back, or turn at the lighthouse and finish early — the walk leaves a long, comfortable buffer before 4:00&nbsp;PM check-in, and a short Uber from Beekman Avenue takes you to the estate.</p>
           <Facts items={[
-            ['Route', 'Beekman Ave → RiverWalk → Lighthouse → Marina → Pierson Park → station'],
-            ['Time', '~1.9 mi · 50–55 min with stops'],
-            ['Views', 'Edge-on-Hudson Overlook · lighthouse · Pierson Park · skyline'],
-            ['Good to know', 'Flat paved path · no restrooms · lighthouse tours seasonal'],
+            ['Route', 'Beekman Ave → Edge-on-Hudson → Lighthouse → Kingsland Point → back'],
+            ['Time', '~2.5 mi out-and-back · 65–75 min with lingering'],
+            ['Views', 'Edge-on-Hudson Overlook · 1883 lighthouse · Pocantico mouth'],
+            ['Good to know', 'Flat paved path · restrooms at Kingsland Point · lighthouse tours seasonal'],
           ]} />
-          <Note><strong>Bags &amp; layers:</strong> a small weekender or backpack makes this easy; with a rolling suitcase, stop at the lighthouse and Uber to the estate from there. The path is fully exposed to the wind, so hats, gloves and grip soles are on the packing list.</Note>
+          <Note><strong>Bags &amp; layers:</strong> a small weekender or backpack makes this easy; with a rolling suitcase, turn at the lighthouse and Uber to the estate from Beekman Avenue. The path is fully exposed to the wind, so hats, gloves and grip soles are on the packing list.</Note>
           <Links links={[
             { label: 'Map', href: URLS.riverwalkMap, icon: 'map-pin', primary: true },
-            { label: 'RiverWalk park', href: URLS.scenicHudson, icon: 'arrow' },
+            { label: 'Lighthouse guide', href: URLS.lighthouse, icon: 'arrow' },
             { label: 'Kingsland Point Park', href: URLS.kingsland, icon: 'arrow' },
           ]} />
         </StopCard>
@@ -773,7 +775,7 @@ function SaturdayPanel({ hidden, onCozyOff }) {
           title="Dessert, then coffee in the lobby"
           sub="Linger over tiramisu · warm Uber to the estate"
         >
-          <p>Trade the harbor walk for a second coffee and tiramisu at Beekman, then order a warm Uber to <strong>Tarrytown House Estate</strong> — you'll arrive around 3:15&nbsp;PM. Check-in opens at 4&nbsp;PM, so settle into the lobby with a Caffè Vergnano coffee and enjoy the mansions from the inside.</p>
+          <p>Trade the waterfront walk for a second coffee and tiramisu at Beekman, then order a warm Uber to <strong>Tarrytown House Estate</strong> — you'll arrive around 3:15&nbsp;PM. Check-in opens at 4&nbsp;PM, so settle into the lobby with a Caffè Vergnano coffee and enjoy the mansions from the inside.</p>
           <Facts items={[
             ['First stop', 'Beekman Ale House · dessert & coffee'],
             ['Then', 'Uber to the estate (~9–10 min)'],
@@ -782,16 +784,16 @@ function SaturdayPanel({ hidden, onCozyOff }) {
         </StopCard>
 
         <StopCard
-          time="3:00"
+          time="3:15"
           ampm="PM"
           icon="coffee"
           badge={<Badge tone="morning">Before check-in</Badge>}
           title="Arrive early & settle in with coffee"
           sub="Caffè Vergnano in the lobby · mansions & grounds · room at 4:00 PM"
         >
-          <p>You'll reach the estate around <strong>3:00&nbsp;PM</strong>, while check-in opens at 4:00&nbsp;PM. Keep your bags with you, order a Caffè Vergnano coffee in the lobby, and take a first slow look around the mansions and grounds.</p>
+          <p>You'll reach the estate around <strong>3:15&nbsp;PM</strong>, while check-in opens at 4:00&nbsp;PM. Keep your bags with you, order a Caffè Vergnano coffee in the lobby, and take a first slow look around the mansions and grounds.</p>
           <Facts items={[
-            ['Arrive', `~3:00${NB}PM · bags stay with you`],
+            ['Arrive', `~3:15${NB}PM · bags stay with you`],
             ['Lobby', 'Caffè Vergnano coffee · mansions'],
             ['Grounds', 'Terrace · Statue Garden · lawns'],
             ['Check-in', `Opens 4:00${NB}PM`],
@@ -1084,12 +1086,12 @@ function SundayPanel({ hidden, onCozyOff }) {
           weather="outdoor"
           badge={<Badge tone="outdoor">Outdoor</Badge>}
           title="Tarrytown Harbor walk to the station"
-          sub="Sailhouse → marina → Pierson Park → Tarrytown station · ~0.7 mi"
+          sub="Sailhouse → marina → Pierson Park → Scenic Hudson esplanade → station · ~0.9 mi"
         >
-          <p>Walk off brunch along the water. From The Sailhouse, follow Green Street past the <strong>Tarrytown Marina</strong> to <strong>Pierson Park</strong> — lawns, a boardwalk and a viewing platform facing the Cuomo Bridge — then continue onto the <strong>Scenic Hudson RiverWalk Park</strong> esplanade: a 5.2-acre riverfront with native-plant gardens, grass terraces and a prominent overlook toward the Manhattan skyline. It's about 0.7 miles on flat pavement, 15–20 minutes with photo stops, ending right at Tarrytown station with an easy buffer for the 3:03&nbsp;PM express.</p>
+          <p>Walk off brunch along the water. This is Tarrytown Harbor itself — Saturday's walk stays up in Sleepy Hollow, so this south esplanade is entirely new. From The Sailhouse, follow Green Street past the <strong>Tarrytown Marina</strong> to <strong>Pierson Park</strong> — lawns, a boardwalk and a viewing platform facing the Cuomo Bridge — then continue onto the <strong>Scenic Hudson RiverWalk Park</strong> esplanade: a 5.2-acre riverfront with native-plant gardens, grass terraces and a prominent overlook toward the Manhattan skyline. It's about 0.9 miles on flat pavement, 20–25 minutes with photo stops, ending right at Tarrytown station with an easy buffer for the 3:03&nbsp;PM express.</p>
           <Facts items={[
-            ['Route', 'Sailhouse → marina → Pierson Park → RiverWalk Park → station'],
-            ['Distance', '~0.7 mi · 15–20 min with stops'],
+            ['Route', 'Sailhouse → marina → Pierson Park → Scenic Hudson esplanade → station'],
+            ['Distance', '~0.9 mi · 20–25 min with stops'],
             ['Views', 'Tarrytown Harbor · river esplanade · Cuomo Bridge · skyline'],
             ['Good to know', 'Flat paved path · bags stay with you · dress warm'],
           ]} />
