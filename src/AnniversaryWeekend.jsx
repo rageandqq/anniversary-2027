@@ -128,14 +128,14 @@ const TRAIN_GROUPS = [
 
 const COST_TOTALS = [
   {
-    label: 'Core weekend · hotel $330 all-in',
-    amount: '≈ $765–845',
-    sub: 'Midpoint ≈ $805 · hotel, train, three meals, two core Ubers & extras',
+    label: 'Core weekend · hotel $325 all-in',
+    amount: '≈ $740–820',
+    sub: 'Midpoint ≈ $780 · hotel, train, three meals, two core Ubers & extras',
   },
   {
-    label: 'Core weekend · hotel $330 pre-tax',
-    amount: '≈ $825–920',
-    sub: 'Midpoint ≈ $870 · hotel ≈ $390–405 with tax & resort fee',
+    label: 'Core weekend · hotel $325 pre-tax',
+    amount: '≈ $805–895',
+    sub: 'Midpoint ≈ $850 · hotel ≈ $390–400 with tax & resort fee',
   },
 ];
 
@@ -148,9 +148,9 @@ const COST_ITEMS = [
   {
     name: 'Hotel · Tarrytown House Estate',
     detail: 'King Mansion room · 1 night',
-    amount: '$330',
-    amountNote: 'all-in, or ≈ $390–405 pre-tax',
-    basis: 'Quoted ~$330 for the King Mansion room. If that is pre-tax, add 8.375% NY sales tax (~$28), 3% Westchester County room occupancy tax (~$10; a 3% Village of Tarrytown hotel tax may also apply), and the mandatory $25 resort fee + tax (~$27). No buffet breakfast planned — room service is extra if used.',
+    amount: '$325',
+    amountNote: 'all-in, or ≈ $390–400 pre-tax',
+    basis: 'Quoted ~$325 for the King Mansion room. If that is pre-tax, add 8.375% NY sales tax (~$27), 3% Westchester County room occupancy tax (~$10; a 3% Village of Tarrytown hotel tax may also apply), and the mandatory $25 resort fee + tax (~$27). No buffet breakfast planned — room service is extra if used.',
     links: [
       { label: 'Hotel website', href: URLS.estateSite, icon: 'arrow' },
       { label: 'Offers & packages', href: URLS.estateOffers, icon: 'arrow' },
@@ -159,9 +159,9 @@ const COST_ITEMS = [
   {
     name: 'Metro-North · 2 round trips',
     detail: 'Grand Central ↔ Tarrytown · weekend off-peak',
-    amount: '$47',
-    amountNote: '$23.50 per person',
-    basis: 'All weekend trains are off-peak, so every train in the plan qualifies. Buy tickets in TrainTime or at the station.',
+    amount: '≈ $31.50',
+    amountNote: '≈ $15.75 per person after 33% discount',
+    basis: '$23.50 off-peak round trip per person ($47 for two), less a 33% discount since the tickets are bought with other funds. All weekend trains are off-peak, so every train in the plan qualifies. Buy tickets in TrainTime or at the station.',
     links: [
       { label: 'MTA fares', href: URLS.mtaFares, icon: 'arrow' },
       { label: 'TrainTime', href: URLS.trainTime, icon: 'arrow' },
@@ -1376,7 +1376,7 @@ function PlanPanel({ onLock }) {
               </li>
             ))}
           </ul>
-          <p className="cost-fine">Core planning range ≈ $765–920 (midpoint ≈ $840). Rideshare fares are typical UberX/Lyft estimates for Westchester — surge can add 10–20%. Not included: shopping, extra drinks, room service (18% service + $10 in-room fee), or hotel incidentals.</p>
+          <p className="cost-fine">Core planning range ≈ $740–895 (midpoint ≈ $820). Rideshare fares are typical UberX/Lyft estimates for Westchester — surge can add 10–20%. Not included: shopping, extra drinks, room service (18% service + $10 in-room fee), or hotel incidentals.</p>
         </div>
       </section>
     </>
