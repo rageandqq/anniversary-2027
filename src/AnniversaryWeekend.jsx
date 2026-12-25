@@ -58,7 +58,7 @@ const CHECK_ITEMS = [
   {
     id: 'hotel',
     task: 'Book or confirm Tarrytown House Estate',
-    note: 'Use code HOLIDAY26 (Holiday Stays) or Rise & Shine for breakfast for two. Request a King Mansion balcony room and add the anniversary note.',
+    note: 'Use code HOLIDAY26 (Holiday Stays) or Rise & Shine. Request a King Mansion balcony room and add the anniversary note.',
     defaultChecked: false,
   },
   {
@@ -70,7 +70,7 @@ const CHECK_ITEMS = [
   {
     id: 'confirm-hotel',
     task: 'Confirm the little things at the hotel',
-    note: 'Breakfast end time, indoor pool & sauna hours, room service, and whether the room might be ready early on Saturday (subject to availability).',
+    note: 'Indoor pool & sauna hours, room service hours, and whether the room might be ready early on Saturday (subject to availability).',
     defaultChecked: false,
   },
   {
@@ -94,7 +94,7 @@ const CHECK_ITEMS = [
   {
     id: 'pack',
     task: 'Pack for a cozy winter weekend',
-    note: 'Swimsuits for the indoor pool, warm layers, hand warmers, shoes with grip, a festive dinner outfit, and an anniversary card.',
+    note: 'Swimsuits for the indoor pool, warm layers, hand warmers, shoes with grip, a festive dinner outfit, a favorite board game or deck of cards, and an anniversary card.',
     defaultChecked: false,
   },
 ];
@@ -128,13 +128,13 @@ const TRAIN_GROUPS = [
 const COST_TOTALS = [
   {
     label: 'Core weekend · hotel $330 all-in',
-    amount: '≈ $815–975',
-    sub: 'Midpoint ≈ $895 · hotel, train, three meals, two core Ubers & extras',
+    amount: '≈ $765–845',
+    sub: 'Midpoint ≈ $805 · hotel, train, three meals, two core Ubers & extras',
   },
   {
     label: 'Core weekend · hotel $330 pre-tax',
-    amount: '≈ $875–1,050',
-    sub: 'Midpoint ≈ $960 · hotel ≈ $390–405 with tax & resort fee',
+    amount: '≈ $825–920',
+    sub: 'Midpoint ≈ $870 · hotel ≈ $390–405 with tax & resort fee',
   },
 ];
 
@@ -149,7 +149,7 @@ const COST_ITEMS = [
     detail: 'King Mansion room · 1 night',
     amount: '$330',
     amountNote: 'all-in, or ≈ $390–405 pre-tax',
-    basis: 'Quoted ~$330 for the King Mansion room. If that is pre-tax, add 8.375% NY sales tax (~$28), 3% Westchester County room occupancy tax (~$10; a 3% Village of Tarrytown hotel tax may also apply), and the mandatory $25 resort fee + tax (~$27). Breakfast for two is included with HOLIDAY26 or Rise & Shine.',
+    basis: 'Quoted ~$330 for the King Mansion room. If that is pre-tax, add 8.375% NY sales tax (~$28), 3% Westchester County room occupancy tax (~$10; a 3% Village of Tarrytown hotel tax may also apply), and the mandatory $25 resort fee + tax (~$27). No buffet breakfast planned — room service is extra if used.',
     links: [
       { label: 'Hotel website', href: URLS.estateSite, icon: 'arrow' },
       { label: 'Offers & packages', href: URLS.estateOffers, icon: 'arrow' },
@@ -176,8 +176,9 @@ const COST_ITEMS = [
   {
     name: 'Saturday dinner · Goosefeather',
     detail: 'Booked · 8:30 PM · King Mansion',
-    amount: '$250–330',
-    basis: 'Starters $18.50–26.50 · large plates $26.50–52.50 · noodles & rice $30.50–46.50 · dessert $19.50–20.50 · cocktails $19–22. A typical spread for two runs ~$230 pre-tax — about $290–300 with tax and 20% tip. Paying cash, debit, or room charge takes 3% off; $0.50 per food item supports the kitchen.',
+    amount: '≈ $200',
+    amountNote: 'for two · your estimate',
+    basis: 'Your estimate — about $200 for dinner for two. Menu: starters $18.50–26.50 · large plates $26.50–52.50 · noodles & rice $30.50–46.50 · dessert $19.50–20.50 · cocktails $19–22. Paying cash, debit, or room charge takes 3% off; $0.50 per food item supports the kitchen.',
     links: [{ label: 'Goosefeather menu', href: URLS.goosefeatherMenu, icon: 'arrow' }],
   },
   {
@@ -244,8 +245,12 @@ const TIPS = [
     text: "Saturday's RiverWalk runs from the Sleepy Hollow Lighthouse into Tarrytown Harbor; Sunday's post-brunch harbor path ends right at Tarrytown station.",
   },
   {
+    strong: 'Saturday night is yours.',
+    text: 'A dedicated sauna & pool block sits before dinner, and after Goosefeather the night winds down with board games and relaxation back at the hotel.',
+  },
+  {
     strong: 'Sunday stays flexible.',
-    text: 'If brunch runs long, the 3:50, 4:18 and 4:46 trains all work.',
+    text: 'No buffet breakfast planned — order room service or save room for the 12:00 Sailhouse brunch. If brunch runs long, the 3:50, 4:18 and 4:46 trains all work.',
   },
   {
     strong: 'Anniversary touches:',
@@ -490,6 +495,12 @@ function IconSprite() {
         <path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21V3Z" />
         <path d="M9 8h6M9 12h6M9 16h3" />
       </symbol>
+      <symbol id="i-dice" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="3.5" />
+        <circle cx="8.6" cy="8.6" r="1.1" fill="currentColor" stroke="none" />
+        <circle cx="15.4" cy="15.4" r="1.1" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+      </symbol>
     </svg>
   );
 }
@@ -676,7 +687,7 @@ function SaturdayPanel({ hidden, onCozyOff }) {
       <header className="panel-head">
         <p className="eyebrow">Day One · Saturday, January 2</p>
         <h2>Arrival, sunset&nbsp;&amp; <em>Goosefeather</em></h2>
-        <p className="panel-lede">A gentle pace from Grand Central to the Hudson: a cozy pizza lunch in Sleepy Hollow, a RiverWalk wander from the lighthouse into Tarrytown Harbor, check-in at the estate, then an anniversary dinner in the King Mansion.</p>
+        <p className="panel-lede">A gentle pace from Grand Central to the Hudson: a cozy pizza lunch in Sleepy Hollow, a RiverWalk wander from the lighthouse into Tarrytown Harbor, check-in at the estate, sunset, a dedicated sauna &amp; pool block, an anniversary dinner in the King Mansion, and board games back at the hotel.</p>
         <div className="meta-chips">
           <span className="chip"><Icon name="train" />11:25&nbsp;AM train · arrives 12:18&nbsp;PM</span>
           <span className="chip"><Icon name="key" />Check-in 4:00&nbsp;PM</span>
@@ -798,9 +809,9 @@ function SaturdayPanel({ hidden, onCozyOff }) {
           <p>At 4:00&nbsp;PM, check in at the front desk and head up to your room in the <strong>King Mansion</strong> — only ten rooms, stairs only, antique furnishings, and a private Hudson-view balcony in some.</p>
           <Facts items={[
             ['Check-in', `4:00${NB}PM · checkout 11:00${NB}AM`],
-            ['Offer', 'HOLIDAY26 or Rise & Shine — breakfast for two'],
-            ['Breakfast', `Buffet from 7${NB}AM · Winter Palace / Biddle Mansion`],
+            ['Rooms', 'King Mansion · stairs only · some balconies'],
             ['Amenities', 'Heated indoor pool · sauna · Peloton'],
+            ['Offer', 'HOLIDAY26 or Rise & Shine'],
           ]} />
           <Note><strong>Hotel note:</strong> no shuttle — the estate is about 2.8 miles from Tarrytown station. Front desk is staffed 8&nbsp;AM–11&nbsp;PM.</Note>
           <Links links={[
@@ -828,22 +839,39 @@ function SaturdayPanel({ hidden, onCozyOff }) {
         <StopCard
           time="4:50"
           ampm="PM"
-          icon="heart"
-          badge={<Badge tone="ustime">Us time</Badge>}
-          title="Us time at the estate"
-          sub="Fire pits, pool & sauna, or a slow toast in the room"
+          icon="waves"
+          badge={<Badge tone="golden">Wellness</Badge>}
+          title="Sauna & pool time"
+          sub="Heated indoor pool & sauna · a dedicated block before dinner"
         >
-          <p>The rest of the afternoon is ours, unhurried and on property. Claim seats at the <strong>fire pits at the Goosefeather lounge</strong>, bring swimsuits for the <strong>heated indoor pool and sauna</strong>, or open a bottle in the room and watch the blue hour settle over the Hudson from the balcony. For a pre-dinner nibble, a snack or cocktail in the lounge hits the spot.</p>
+          <p>This block is just for the <strong>heated indoor pool and sauna</strong> — no sightseeing, no rush. Bring swimsuits, soak, float and thaw out, then head back to the room with plenty of time to shower and dress for dinner.</p>
           <Facts items={[
-            ['Plan', 'Unhurried time together — just us'],
-            ['At the estate', 'Fire pits · pool · sauna · balcony'],
-            ['Pre-dinner', 'Snack or cocktail at Goosefeather lounge'],
-            ['Good to know', 'Pack swimsuits for the pool & sauna'],
+            ['Where', 'Indoor pool & sauna · on property'],
+            ['When', `4:50–6:00${NB}PM · dedicated block`],
+            ['Pack', 'Swimsuits · room key'],
+            ['Then', 'Back to the room to change'],
           ]} />
         </StopCard>
 
         <StopCard
-          time="6:30"
+          time="6:00"
+          ampm="PM"
+          icon="heart"
+          badge={<Badge tone="ustime">Us time</Badge>}
+          title="Us time at the estate"
+          sub="Fire pits, balcony views & a slow toast in the room"
+        >
+          <p>After the pool and sauna, the rest of the late afternoon is unhurried and on property. Claim seats at the <strong>fire pits at the Goosefeather lounge</strong>, open a bottle in the room and watch the blue hour settle over the Hudson from the balcony, or stay cozy inside — a snack or cocktail in the lounge hits the spot if you're peckish.</p>
+          <Facts items={[
+            ['Plan', 'Unhurried time together — just us'],
+            ['At the estate', 'Fire pits · lounge · balcony · room'],
+            ['Pre-dinner', 'Snack or cocktail at Goosefeather lounge'],
+            ['Next', `Rest & dress at 6:45${NB}PM`],
+          ]} />
+        </StopCard>
+
+        <StopCard
+          time="6:45"
           ampm="PM"
           icon="moon"
           badge={<Badge tone="morning">Downtime</Badge>}
@@ -890,11 +918,28 @@ function SaturdayPanel({ hidden, onCozyOff }) {
             ['Phone', '(914) 829-5454'],
             ['Good to know', 'Last service before Jan 3–8 closure'],
           ]} />
-          <Note><strong>After dinner:</strong> take a slow stroll of the lit grounds or linger by the fire pits before heading back to the room.</Note>
+          <Note><strong>After dinner:</strong> take a slow stroll of the lit grounds or linger by the fire pits, then head back to the hotel for board games and relaxation.</Note>
           <Links links={[
             { label: 'Map', href: URLS.goosefeatherMap, icon: 'map-pin', primary: true },
             { label: 'Call', href: 'tel:+19148295454', icon: 'phone' },
             { label: 'Website', href: URLS.goosefeatherSite, icon: 'arrow' },
+          ]} />
+        </StopCard>
+
+        <StopCard
+          time="10:15"
+          ampm="PM"
+          icon="dice"
+          badge={<Badge tone="ustime">Us time</Badge>}
+          title="Board games & relaxation at the hotel"
+          sub="Back to the room or lounge · games, a nightcap, nowhere to be"
+        >
+          <p>The night winds down at the hotel — pull out a board game or a deck of cards in the room or a lounge corner, pour a nightcap, and let the evening stretch as long as it wants. Nothing is scheduled after dinner; this is the slow, cozy ending to day one.</p>
+          <Facts items={[
+            ['Where', 'Room or hotel lounge'],
+            ['Bring', 'A favorite board game or cards'],
+            ['When', `After dinner · ~10:15${NB}PM onward`],
+            ['Mood', 'Relaxed, unhurried, no alarm'],
           ]} />
         </StopCard>
       </div>
@@ -929,13 +974,13 @@ function SundayPanel({ hidden, onCozyOff }) {
           icon="coffee"
           badge={<Badge tone="morning">Slow morning</Badge>}
           title="Wake up slowly"
-          sub="No alarm · coffee in bed or the hotel breakfast buffet"
+          sub="No alarm · room-service coffee or save room for brunch"
         >
-          <p>Let yourselves sleep in — this morning has nothing on the schedule except brunch at noon. Order coffee and breakfast in bed through room service, or wander down to the breakfast buffet in the Winter Palace / Biddle Mansion, which starts at 7&nbsp;AM.</p>
+          <p>Let yourselves sleep in — this morning has nothing on the schedule except brunch at noon. There's no buffet breakfast on the plan: order room-service coffee or a light bite in bed if you like, or keep it simple and save your appetite for The Sailhouse.</p>
           <Facts items={[
             ['Wake', 'Whenever you like — no alarm'],
-            ['Buffet', `From 7${NB}AM · Winter Palace / Biddle Mansion`],
-            ['In-room', 'Room-service coffee & breakfast in bed'],
+            ['In-room', 'Room-service coffee or breakfast (optional)'],
+            ['Brunch', `Save room — The Sailhouse at 12:00${NB}PM`],
           ]} />
         </StopCard>
 
@@ -1329,7 +1374,7 @@ function PlanPanel({ onLock }) {
               </li>
             ))}
           </ul>
-          <p className="cost-fine">Core planning range ≈ $815–1,050 (midpoint ≈ $930). Rideshare fares are typical UberX/Lyft estimates for Westchester — surge can add 10–20%. Not included: shopping, extra drinks, room service (18% service + $10 in-room fee), or hotel incidentals.</p>
+          <p className="cost-fine">Core planning range ≈ $765–920 (midpoint ≈ $840). Rideshare fares are typical UberX/Lyft estimates for Westchester — surge can add 10–20%. Not included: shopping, extra drinks, room service (18% service + $10 in-room fee), or hotel incidentals.</p>
         </div>
       </section>
     </>
